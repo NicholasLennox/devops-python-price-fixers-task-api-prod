@@ -8,7 +8,22 @@ Create and activate a virtual environment:
 
 ```bash
 python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
+```
+
+Activate:
+
+```bash
+# Mac and Linux
+source venv/bin/activate
+
+# Windows - Git Bash
+source venv/Scripts/activate
+
+# Windows - Command Prompt
+venv\Scripts\activate
+
+# Windows - PowerShell
+venv\Scripts\Activate.ps1
 ```
 
 Install dependencies:
