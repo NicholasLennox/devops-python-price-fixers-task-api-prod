@@ -6,9 +6,7 @@ load_dotenv()
 
 app = Flask(__name__)
 
-port = int(os.environ.get("PORT", 5000))
 environment = os.environ.get("ENVIRONMENT", "development")
-debug = os.environ.get("DEBUG", "false").lower() == "true"
 
 tasks = [
     {"id": 1, "title": "Write documentation"},
@@ -22,8 +20,7 @@ next_task_id = 3
 def health():
     return {
         "status": "ok",
-        "environment": environment,
-        "port": port
+        "environment": environment
     }
 
 
@@ -83,7 +80,3 @@ def delete_task(task_id):
             return "", 204
 
     return {"error": "Task not found"}, 404
-
-
-if __name__ == "__main__":
-    app.run(port=port, debug=debug)

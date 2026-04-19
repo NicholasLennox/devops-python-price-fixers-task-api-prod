@@ -23,38 +23,25 @@ Copy `.env.example` to `.env` and fill in the values:
 cp .env.example .env
 ```
 
-## Running the API
-
-```bash
-python app.py
-```
-
-The server starts at `http://localhost:5000`.
-
 ## Running the Tests
 
 ```bash
 python -m pytest
 ```
 
-## Preparing for Production
+## Running the API
 
-The built-in Flask development server is not suitable for production. Before deploying, switch to Gunicorn:
-
-Install Gunicorn and update dependencies:
-
-```bash
-pip install gunicorn
-pip freeze > requirements.txt
-```
-
-Run with Gunicorn:
+Mac and Linux:
 
 ```bash
 gunicorn --bind 0.0.0.0:8000 app:app
 ```
 
-The server starts at `http://localhost:8000`.
+Windows:
+
+```bash
+FLASK_APP=src/app.py flask run
+```
 
 ## Endpoints
 
@@ -71,8 +58,6 @@ The server starts at `http://localhost:8000`.
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| PORT | Port the server listens on | 5000 |
 | ENVIRONMENT | Environment name | development |
-| DEBUG | Enable debug mode | false |
 
 See `.env.example` for the expected format.
