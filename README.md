@@ -49,7 +49,7 @@ python -m pytest
 Mac and Linux:
 
 ```bash
-gunicorn --bind 0.0.0.0:8000 app:app
+gunicorn --bind 0.0.0.0:8000 src.app:app
 ```
 
 Windows:
