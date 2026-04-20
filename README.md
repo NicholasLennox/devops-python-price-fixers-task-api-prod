@@ -58,6 +58,33 @@ Windows:
 FLASK_APP=src/app.py flask run
 ```
 
+## Docker
+
+Build the image:
+
+```bash
+docker build -t tasks-api .
+```
+
+Run the container:
+
+```bash
+docker run -d -p 9000:8000 --env-file .env tasks-api
+```
+
+Run the tests inside the container:
+
+```bash
+docker run --env-file .env tasks-api python -m pytest
+```
+
+Tag and push to Docker Hub:
+
+```bash
+docker tag tasks-api your-dockerhub-username/tasks-api:latest
+docker push your-dockerhub-username/tasks-api:latest
+```
+
 ## Endpoints
 
 | Method | Path | Description |
